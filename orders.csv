@@ -1,0 +1,11 @@
+id,weight,distance,kind,city,promo
+1,10,100,standard,Almaty,
+2,25.5,350,express,Astana,SALE10
+3,5,50,fragile,Shymkent,SALE20
+4,600,1200,freight,Karaganda,VIP
+5,0,10,standard,Almaty,
+6,10,100,teleport,Almaty,
+7,abc,100,standard,Almaty,
+8,1000,5000,express,Almaty,
+9,1,1,standard,Almaty,VIP
+10,2,2

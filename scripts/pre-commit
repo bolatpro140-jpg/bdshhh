@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Quality Gate: блокирует коммит при ошибках линтера, форматирования или тестов.
+set -u
+echo "[pre-commit] ruff check ..."
+ruff check . || { echo "[pre-commit] ❌ ruff check не пройден — коммит заблокирован"; exit 1; }
+echo "[pre-commit] ruff format --check ..."
+ruff format --check . || { echo "[pre-commit] ❌ форматирование — коммит заблокирован (запустите: ruff format .)"; exit 1; }
+echo "[pre-commit] pytest ..."
+python -m pytest -q || { echo "[pre-commit] ❌ тесты упали — коммит заблокирован"; exit 1; }
+echo "[pre-commit] ✅ Quality Gate пройден"
